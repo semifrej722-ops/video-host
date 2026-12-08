@@ -50,8 +50,18 @@ function atlas(palette,shape){
   }return a
 }
 const dots=atlas(heartPalette,'dot'), flecks=atlas(heartPalette,'chip'), falling=atlas(funnelPalette,'chip'), specks=atlas(funnelPalette,'dot'), glows=atlas(funnelPalette,'spark'), rubble=atlas(floorPalette,'floor');
+let portrait=false, grainY=1;
 function draw(g,img,c,variant,x,y,r){
-  g.drawImage(img,c*24,variant*24,24,24,x-r,y-r,r*2,r*2);
+  let ry=r;
+  if(g===ctx&&portrait){
+    const dx=x-850, ax=Math.abs(dx);
+    x=859+Math.sign(dx)*(1.46*Math.min(162,ax)+.96*Math.max(0,ax-162));
+    if(y<224)y=70+y*.49;
+    else if(y<575)y=179.76+(y-224)*1.17;
+    else y=590.43+(y-575)*.69;
+    r*=1.34;ry=r*grainY;
+  }
+  g.drawImage(img,c*24,variant*24,24,24,x-r,y-ry,r*2,ry*2);
 }
 const outline=Array.from({length:500},(_,i)=>{
   const a=i*2*Math.PI/500;
@@ -72,13 +82,13 @@ for(let i=0;i<(isMobile?6400:10500);i++){
   else{do{x=rand()*2-1;y=rand()*1.7-.85}while(!inside(x,y))}
   const arm=rand(), swirl=rand(), angle=x<0?-1:1;
   const far=rand(), cascade=rand(), flow=rand(), clump=norm(), phase=rand()*6.283;
-  const size=Math.min(4,1+(rand()*4|0));
+  const size=Math.min(4,1+(rand()*4|0)), turn=rand()*Math.PI*2;
   heart.push({
     x,y, arm,swirl,angle,far,cascade,flow,clump,phase, color:size,variant:rand()*3|0,
     dx:norm(),dy:norm(),q:rand(),r:rand(),f:rand(),cl:rand(),
-    endX:angle*(132+209*arm)+clump*30,
-    endY:252+Math.pow(cascade,1.22)*353,
-    delay:clamp(.30*flow+.15*(1-y)-.135*Math.abs(x),0,.46)
+    turn,endY:235+Math.pow(cascade,1.28)*370,
+    spread: Math.pow(arm,.53)*(1+.13*clump),
+    delay:clamp(.30*flow+.12*(1-y)+.145*Math.abs(x),0,.46)
   });
 }
 for(let i=0;i<(isMobile?2200:3800);i++){
@@ -94,17 +104,39 @@ for(let i=0;i<(isMobile?7200:9800);i++){
   draw(bg,rubble,item.c,item.p,x,y,item.r);
 }
 // Clock controls background animation only. The pointer owns the shape's state.
-function frame(t,burst){
+function frame(t,burst,v=0){
   const cx=850+(motion.matches?0:6*Math.sin(t*.67));
   const bloom=Math.sin(Math.PI*burst);
-  const strength=.66+.3*bloom+.15*burst;
+  const strength=.62+.3*bloom+.10*burst;
+  const kinetic=motion.matches?0:Math.min(1,Math.abs(v)*.55);
   ctx.fillStyle=ink;ctx.fillRect(0,0,W,H);
-  const scroll=Math.min(820,14+820*smooth((t-1.4)/8));
-  ctx.drawImage(codeLayer,0,-scroll);
-  ctx.fillStyle='#2c3136';ctx.fillRect(877,0,1,H);ctx.fillRect(5,4,W-10,1);
+  const scroll=14+784*smooth((1-Math.cos(Math.PI*2*(t%29)/29))*.5);
+  if(portrait){
+    const fontScale=.64, srcW=(canvas.clientWidth*.40)/fontScale;
+    const srcH=Math.min(codeLayer.height,canvas.clientHeight/fontScale);
+    const y=Math.min(codeLayer.height-srcH,Math.floor(scroll*.41));
+    const destW=srcW*fontScale*W/canvas.clientWidth;
+    ctx.globalAlpha=.78;
+    ctx.drawImage(codeLayer,0,y,srcW,srcH,0,0,destW,srcH*fontScale*H/canvas.clientHeight);
+    ctx.globalAlpha=1;
+    const fade=ctx.createLinearGradient(destW*.67,0,destW,0);
+    fade.addColorStop(0,'#21252800');fade.addColorStop(1,ink);ctx.fillStyle=fade;
+    ctx.fillRect(destW*.67,0,destW*.33+1,H);
+  }else ctx.drawImage(codeLayer,0,-scroll);
+  ctx.fillStyle='#2c3136';if(!portrait)ctx.fillRect(877,0,1,H);ctx.fillRect(5,4,W-10,1);
   ctx.fillStyle='#537eb6';ctx.fillRect(6,4,157,2);
-  if(t>6.86){ctx.fillStyle='#282d34';ctx.fillRect(6,547,W-12,13);}
-  ctx.globalAlpha=.90+.10*burst;ctx.drawImage(bedLayer,cx-850,554);ctx.globalAlpha=1;
+  if(t>6.86&&!portrait){ctx.fillStyle='#282d34';ctx.fillRect(6,547,W-12,13);}
+  ctx.globalAlpha=.90+.10*burst;if(portrait)ctx.drawImage(bedLayer,cx-850-20,578,1410,82);else ctx.drawImage(bedLayer,cx-850,554);ctx.globalAlpha=1;
+  if(kinetic>.18){
+    for(let i=0;i<9;i++){
+      const phase=(t*(.55+(i%4)*.16)+i*.37)%1;
+      const alpha=Math.max(0,Math.sin(phase*Math.PI*2))**4*.34*kinetic;
+      if(alpha<.025)continue;
+      ctx.globalAlpha=alpha;
+      draw(ctx,glows,3,i%3,cx+(-221+i*54)+8*Math.sin(t*3+i),575+(i%3)*16,9+(i%3)*2.5);
+    }
+    ctx.globalAlpha=1;
+  }
   for(const k of stream){
     const z=(k.k+t*k.speed)%1;
     if(k.q>strength*(.65+.3*bloom)||z<.02||z>.99)continue;
@@ -121,54 +153,74 @@ function frame(t,burst){
   for(const k of heart){
     const hx=k.x,hy=k.y;
     const p=smooth((burst-k.delay)/(1-k.delay));
-    // The image is hollow when assembled, with a brighter lower rim and two distinct lobes.
-    const face=.28+.24*smooth((hy+.10)/.83)+.16*k.cl;
-    if(k.q>face+.21*Math.sin(p*Math.PI))continue;
-    const sx=cx+hx*199*s0*(1+.33*smooth((hy-.12)/.67));
-    const sy=109+(hy-.26*smooth((hy-.35)/.72))*119*s0;
-    const arch=Math.sin(Math.PI*p), swirl=Math.sin(k.phase+t*.78)*p;
-    const edge=1-Math.min(1,Math.abs(hx));
-    const ox=k.angle*(46+119*k.swirl)*(1-.20*edge);
-    const oy=-(33+113*k.arm)+k.clump*28;
-    const tx=cx+k.endX+swirl*(8+19*k.swirl);
-    const ty=k.endY+swirl*9;
-    const x=lerp(sx,tx,p)+arch*ox
-           +arch*(10*Math.sin(hy*28+hx*20-t*1.25)+6*Math.sin(hy*41+hx*30));
-    const y=lerp(sy,ty,p)+arch*oy+arch*10*Math.sin(hx*31+hy*19+t*.8);
+    // Frostlike facets, a thin bright rim, and dust retain individual paths.
+    const face=.27+.22*smooth((hy+.10)/.83)+.15*k.cl;
+    const arch=Math.sin(Math.PI*p);
+    const reveal=face+.30*arch-k.q;
+    if(reveal<.002)continue;
+    const sx=cx+hx*199*s0*(1+.29*smooth((hy-.12)/.67));
+    const sy=109+(hy-.245*smooth((hy-.35)/.72))*129*s0;
+    const vortex=k.turn+p*(1.57+1.63*k.swirl)+.49*t*(.32+k.flow);
+    const envelope=155+214*Math.exp(-((k.endY-330)/137)*((k.endY-330)/137));
+    const tx=cx+k.spread*envelope*Math.sin(vortex)+k.clump*19;
+    const ty=k.endY+Math.sin(vortex*.87+k.phase)*10;
+    const ed=Math.abs(hx);
+    const ox=k.angle*(61+134*k.swirl)*(.48+.52*ed);
+    const oy=-(67+135*k.arm)+k.clump*24;
+    const grainX=11*Math.sin(hy*28+hx*20-t*1.25)+6*Math.sin(hy*41+hx*30);
+    const x=lerp(sx,tx,p)+arch*(ox+grainX);
+    const y=lerp(sy,ty,p)+arch*(oy+10*Math.sin(hx*31+hy*19+t*.8));
     if(y<-9||y>H)continue;
-    const boundary=.6+.4*Math.sin(31*hx+26*hy+k.phase);
-    const size=(.73+2.38*k.r**2.12+2.1*arch*boundary*k.f)*(1-.35*p);
-    const ice=p>.68&&k.cascade>.48;
-    draw(ctx,ice?falling:arch>.28&&k.cl<.69?flecks:dots,k.color,k.variant,x,y,size);
+    const smallness=(1-.24*p);
+    const size=(.75+2.42*k.r**2.05+2.26*arch*k.f)*smallness;
+    const ice=p>.51&&k.cascade>.46;
+    if(reveal<.09)ctx.globalAlpha=.23+.77*smooth(reveal/.09);
+    // Keep very short directional traces only on the quickest flakes.
+    if(kinetic>.34&&arch>.34&&k.f>.988&&reveal>.10){
+      ctx.globalAlpha=.17*kinetic;
+      const direction=v<0?-1:1;
+      draw(ctx,specks,k.color,k.variant,x-direction*(tx-sx)*.016,y-direction*(ty-sy)*.016,size*.84);
+      ctx.globalAlpha=1;
+    }
+    draw(ctx,ice?falling:arch>.24&&k.cl<.68?flecks:dots,k.color,k.variant,x,y,size);
+    if(reveal<.09)ctx.globalAlpha=1;
   }
 }
-let elapsed=0, progress=0, target=0, from=0, age=0, duration=0, prev=null, raf=0;
+let elapsed=0, progress=0, target=0, velocity=0, prev=null, raf=0;
+function still(){return progress===target && velocity===0}
+function integrate(dt){
+  // Analytic critically damped spring. A reverse tap changes the destination,
+  // never re-seeds the points or zeroes their midflight velocity.
+  const w=motion.matches?27:target?4.1:3.75;
+  const d=progress-target, m=velocity+w*d, decay=Math.exp(-w*dt);
+  velocity=(velocity-w*m*dt)*decay;
+  progress=clamp(target+(d+m*dt)*decay);
+  if(Math.abs(progress-target)<.003&&Math.abs(velocity)<.012){progress=target;velocity=0}
+}
 function request(){if(!raf&&!document.hidden)raf=requestAnimationFrame(step)}
 function step(now){
   raf=0;if(document.hidden)return;
   const dt=prev===null?0:Math.min(.06,(now-prev)/1000);prev=now;
   if(!motion.matches)elapsed+=dt;
-  if(age<duration){
-    age=Math.min(duration,age+dt);
-    progress=lerp(from,target,smooth(age/duration));
-  }
-  frame(elapsed,progress);
-  if(age>=duration)canvas.dataset.phase=target?'scattered':'heart';
-  if(!motion.matches||age<duration)request();else prev=null;
+  if(!still())integrate(dt);
+  frame(elapsed,progress,velocity);
+  if(still())canvas.dataset.phase=target?'scattered':'heart';
+  if(!motion.matches||!still())request();else prev=null;
 }
 function interact(){
-  target=1-target;from=progress;age=0;
-  const full=target?1.95:2.25;
-  duration=motion.matches?.23:(.26+(full-.26)*Math.abs(target-from));
+  target=1-target;
   canvas.dataset.phase=target?'scattering':'gathering';
   hit.setAttribute('aria-pressed',String(Boolean(target)));
+  hint.classList.add('quiet');
   hint.textContent=target?'再点右侧粒子，让爱心聚回来':'点击右侧爱心，让粒子散开';
   request();
 }
 function resize(){
   const ratio=Math.min(1.55,devicePixelRatio||1);
-  const w=Math.min(1920,Math.max(640,Math.round(canvas.clientWidth*ratio)));
-  const h=Math.round(w*H/W);
+  const width=Math.max(1,canvas.clientWidth),height=Math.max(1,canvas.clientHeight);
+  const scale=Math.min(ratio,1920/Math.max(width,height));
+  const w=Math.round(width*scale),h=Math.round(height*scale);
+  portrait=width/height<1;grainY=clamp((w/W)/(h/H),.20,1);
   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
   ctx.setTransform(w/W,0,0,h/H,0,0);frame(elapsed,progress);
 }
@@ -177,3 +229,4 @@ document.addEventListener('visibilitychange',()=>{prev=null;if(!document.hidden)
 motion.addEventListener('change',()=>{prev=null;request();});
 const watch=new ResizeObserver(resize);watch.observe(canvas);
 resize();canvas.dataset.phase='heart';if(!motion.matches)request();
+setTimeout(()=>hint.classList.add('quiet'),4300);
