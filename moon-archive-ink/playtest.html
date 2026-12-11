@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>月亮档案馆 · 水墨寻月</title><meta name="moon-revision" content="ink-lab"><meta name="description" content="点亮一轮月，走过六首诗，留下属于自己的档案。"><style>:root{color-scheme:dark;--moon:#f3ecd4;--muted:#c7c7bd;--amber:#f5d79a;--ink:#0b1721}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>月亮档案馆 · 水墨寻月</title><meta name="moon-revision" content="ink-field-1"><meta name="description" content="点亮一轮月，走过六首诗，留下属于自己的档案。"><style>:root{color-scheme:dark;--moon:#f3ecd4;--muted:#c7c7bd;--amber:#f5d79a;--ink:#0b1721}
 *{box-sizing:border-box}body{margin:0;color:var(--moon);background:var(--ink);font:16px system-ui,sans-serif}button,input,textarea{font:inherit}button{color:inherit;cursor:pointer;min-height:44px}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--amber);outline-offset:4px}button:disabled{cursor:default;opacity:.42}[hidden]{display:none!important}
 #stage{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;position:relative;isolation:isolate;background:#101e2d;overflow:hidden}
 #art,#wash,#scene{position:absolute;inset:0}#art{z-index:-3;background-position:center;background-size:cover;filter:saturate(.72);transform:scale(1.015);transition:filter 500ms,transform 500ms}#wash{z-index:-2;background:linear-gradient(180deg,#06121de0 0%,#0b182a26 28%,#06132112 47%,#081420cf 76%,#0a1520 100%)}#wash:after{position:absolute;inset:0;content:"";opacity:.15;mix-blend-mode:screen;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.77' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
@@ -89,7 +89,12 @@ header{border-bottom:1px solid #dbbc862b;background:linear-gradient(180deg,#1020
 .carried-light.ember{background:radial-gradient(ellipse,#fff0bd,#f0af697d 57%,transparent 73%)}
 .receives-light{animation:arrives .685s ease both}
 @keyframes arrives{0%,30%{opacity:0}100%{opacity:1}}
-</style></head><body><main id="stage"><div id="art" aria-hidden="true"></div><div id="wash" aria-hidden="true"></div><header><div class="brand"><span class="stamp">月</span>月亮档案馆</div><div class="util"><button type="button" id="sound" aria-pressed="false">声音关</button><button type="button" id="catalog">馆藏</button></div></header><div id="scene" aria-label="互动场景"></div><aside id="chapterTag" aria-hidden="true"><span id="tagSeal">月</span><span id="tagName">入馆</span></aside><button class="quiet" id="readCue" hidden>读月笺</button><section id="panel" aria-labelledby="heading"><div id="eyebrow" class="eyebrow"></div><h1 id="heading" class="title"></h1><p id="sub" class="sub"></p><p id="intro" class="story intro"></p><p id="hint"></p><div id="move"></div><div id="actions" class="actions"></div><p id="feedback" role="status"></p><blockquote id="poem" class="poem" hidden></blockquote><details id="reading" hidden><summary>读这一幕的故事</summary><p id="chapterStory" class="story"></p></details><div id="personal"></div><div class="actions"><button class="primary" id="next" hidden></button><button class="primary" id="return" hidden>回到原进度</button></div><div class="footer-ui"><button type="button" id="track" class="track" aria-label="查看归档进度"></button><span class="edition">水墨寻月 · 交互试验</span></div></section></main><dialog id="catalogue" aria-labelledby="catalogTitle"><h2 id="catalogTitle">月光馆藏</h2><p>已收集的档案可回看，不影响你当前的阅读进度。</p><div id="archiveGrid" class="archive-grid"></div><details id="credits"><summary>作品说明</summary><p>以李白《静夜思》、杜甫《月夜》、张若虚《春江花月夜》、苏轼《水调歌头·明月几时有》、李商隐《嫦娥》及王维《山居秋暝》为线索，部分正文为节选。人物与场景为虚构和艺术想象，不作史实还原。场景包含 AI 辅助生成图像，交互与动效由代码实现。</p></details><button type="button" class="primary" id="close">关闭馆藏</button></dialog><script>const ASSETS=["./art/0.webp", "./art/1.webp", "./art/2.webp", "./art/3.webp", "./art/4.webp", "./art/5.webp", "./art/6.webp", "./art/7.svg", "./art/8.webp"];
+</style><style>
+.turn-ghost{position:fixed;left:0;right:0;bottom:auto}
+.carried-light{position:fixed}
+.load-chapter{position:fixed;z-index:8;inset:auto max(12px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom));width:max-content;max-width:calc(100% - 24px);background:#111f2df5;color:#f9e5b5;border:1px solid #e1c58b76;border-radius:6px;padding:9px 12px;box-shadow:0 4px 28px #0009;line-height:1.5}
+.load-chapter button{margin-left:8px}
+</style></head><body><main id="stage"><div id="art" aria-hidden="true"></div><div id="wash" aria-hidden="true"></div><header><div class="brand"><span class="stamp">月</span>月亮档案馆</div><div class="util"><button type="button" id="sound" aria-pressed="false">声音关</button><button type="button" id="catalog">馆藏</button></div></header><div id="scene" aria-label="互动场景"></div><div id="loadingChapter" class="load-chapter" role="status" hidden></div><aside id="chapterTag" aria-hidden="true"><span id="tagSeal">月</span><span id="tagName">入馆</span></aside><button class="quiet" id="readCue" hidden>读月笺</button><section id="panel" aria-labelledby="heading"><div id="eyebrow" class="eyebrow"></div><h1 id="heading" class="title"></h1><p id="sub" class="sub"></p><p id="intro" class="story intro"></p><p id="hint"></p><div id="move"></div><div id="actions" class="actions"></div><p id="feedback" role="status"></p><blockquote id="poem" class="poem" hidden></blockquote><details id="reading" hidden><summary>读这一幕的故事</summary><p id="chapterStory" class="story"></p></details><div id="personal"></div><div class="actions"><button class="primary" id="next" hidden></button><button class="primary" id="return" hidden>回到原进度</button></div><div class="footer-ui"><button type="button" id="track" class="track" aria-label="查看归档进度"></button><span class="edition">水墨寻月 · 交互试验</span></div></section></main><dialog id="catalogue" aria-labelledby="catalogTitle"><h2 id="catalogTitle">月光馆藏</h2><p>已收集的档案可回看，不影响你当前的阅读进度。</p><div id="archiveGrid" class="archive-grid"></div><details id="credits"><summary>作品说明</summary><p>以李白《静夜思》、杜甫《月夜》、张若虚《春江花月夜》、苏轼《水调歌头·明月几时有》、李商隐《嫦娥》及王维《山居秋暝》为线索，部分正文为节选。人物与场景为虚构和艺术想象，不作史实还原。场景包含 AI 辅助生成图像，交互与动效由代码实现。</p></details><button type="button" class="primary" id="close">关闭馆藏</button></dialog><script>const ASSETS=["./art/0.webp", "./art/1.webp", "./art/2.webp", "./art/3.webp", "./art/4.webp", "./art/5.webp", "./art/6.webp", "./art/7.svg", "./art/8.webp"];
 const chapters=[
 {title:'月亮档案馆',eyebrow:'序 · THE MOON ARCHIVE',sub:'一场穿越千年的寻月之旅',story:'那天夜里，一位离家求学的青年看着手机里母亲发来的消息，却迟迟没有回复。我是月亮。我照见了他的沉默，也为他打开了一扇门。',hint:'戴上耳机，或静静阅读。六份档案等待开启。',caption:'00 / 梦的入口'},
 {title:'请交出你的思念',eyebrow:'入馆 · 01',sub:'馆藏规则：每份月光，都藏着一段未说完的话。',story:'青年推开门，走进一条由月光铺成的长廊。我告诉他：这里收藏的不是诗人的物件，而是他们留下的心事。想离开这里，需要找齐六份月光。第一扇门后，是一个他似曾相识的房间。',hint:'轻触画面中的光点，开启第一扇门。',caption:'01 / 跨入档案馆'},
@@ -141,7 +146,7 @@ function point(x,y,label,icon,fn){
  const i=document.createElement('i'),s=document.createElement('span');i.textContent=icon;s.textContent=label;b.append(i,s);return b;
 }
 function go(step){
- archiveSaved=false;state={step,hits:[],done:false,range:0,phase:55};render();
+ archiveSaved=false;el('loadingChapter').hidden=true;state={step,hits:[],done:false,range:0,phase:55};render();
  window.scrollTo(0,0);
 }
 function bloom(){
@@ -151,35 +156,45 @@ const prepared=new Map();
 let turning=false;
 function anchorGeometry(node){
  if(!node)return null;
- const w=story.getBoundingClientRect(),r=node.getBoundingClientRect();
- return {x:r.left+r.width/2-w.left,y:r.top+r.height/2-w.top,w:r.width,h:r.height};
+ const r=node.getBoundingClientRect(),y=r.top+r.height/2;
+ return {x:r.left+r.width/2,y:y<18?Math.min(110,innerHeight*.2):Math.min(y,innerHeight-20),w:r.width,h:r.height};
 }
 function prepare(index){
- const src=ASSETS[index];if(!src)return Promise.resolve();
+ const src=ASSETS[index];if(!src)return Promise.resolve(false);
  if(!prepared.has(src)){
-  prepared.set(src,new Promise(resolve=>{
+  const promise=new Promise(resolve=>{
    const img=new Image();img.decoding='async';
-   img.onload=()=>typeof img.decode==='function'?img.decode().then(resolve,resolve):resolve();
-   img.onerror=resolve;img.src=src;
-  }));
+   img.onload=()=>typeof img.decode==='function'?img.decode().then(()=>resolve(true),()=>resolve(false)):resolve(true);
+   img.onerror=()=>resolve(false);img.src=src;
+  });
+  prepared.set(src,promise);
+  void promise.then(ok=>{if(!ok&&prepared.get(src)===promise)prepared.delete(src)});
  }
  return prepared.get(src);
 }
 async function walk(step){
  if(turning)return;
  turning=true;
- const from=state.step,art=el('art'),key=flow.bridge(from,step);
+ const from=state.step,art=el('art'),key=flow.bridge(from,step),status=el('loadingChapter');
  const source=from===3?el('threadMoon'):from===4?el('moonReflection'):from===6?el('coolMoon'):null;
- const start=anchorGeometry(source);
- let timer=0,ghost=null,over=null,travel=null,destination=null;
+ let timer=0,hint=0,ghost=null,over=null,travel=null,destination=null;
+ status.replaceChildren();status.hidden=true;
  try{
-  await Promise.race([prepare(step),new Promise(resolve=>{timer=setTimeout(resolve,850)})]);
-  clearTimeout(timer);if(state.step!==from)return;
+  hint=setTimeout(()=>{if(state.step===from){status.textContent='下一幕正在铺开…';status.hidden=false}},350);
+  const ready=await Promise.race([prepare(step),new Promise(resolve=>{timer=setTimeout(()=>resolve(false),6000)})]);
+  clearTimeout(timer);clearTimeout(hint);status.hidden=true;
+  if(state.step!==from)return;
+  if(!ready){
+   prepared.delete(ASSETS[step]);status.textContent='下一幕的画未载入，当前进度已保留。';
+   button(status,'重试',()=>void walk(step));button(status,'先读诗句',()=>{status.hidden=true;go(step);if(chapters[step].poem)reveal({quiet:true});const heading=el('heading');heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true})});status.hidden=false;
+   return;
+  }
+  const start=anchorGeometry(source);
   const move=!noMotion()&&typeof art.animate==='function';
   if(move){
    const paint=getComputedStyle(art),r=art.getBoundingClientRect();
    ghost=document.createElement('div');ghost.className='turn-ghost';
-   ghost.setAttribute('aria-hidden','true');ghost.style.backgroundImage=paint.backgroundImage;ghost.style.backgroundPosition=paint.backgroundPosition;ghost.style.height=r.height+'px';ghost.style.filter=paint.filter;
+   ghost.setAttribute('aria-hidden','true');ghost.style.backgroundImage=paint.backgroundImage;ghost.style.backgroundPosition=paint.backgroundPosition;ghost.style.height=r.height+'px';ghost.style.top=Math.max(-r.height+1,Math.min(0,r.top))+'px';ghost.style.filter=paint.filter;
    over=document.createElement('div');over.className='turn-link link-'+key;over.setAttribute('aria-hidden','true');
    story.prepend(ghost,over);
   }
@@ -204,7 +219,7 @@ async function walk(step){
    el('panel').animate([{opacity:.5,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:330,easing:'ease-out'});
    await anim.finished.catch(()=>{});
   }
- }finally{clearTimeout(timer);ghost?.remove();over?.remove();travel?.remove();destination?.classList.remove('receives-light');turning=false;}
+ }finally{clearTimeout(timer);clearTimeout(hint);ghost?.remove();over?.remove();travel?.remove();destination?.classList.remove('receives-light');turning=false;}
 }
 function meter(){
  el('track').replaceChildren();for(let n=2;n<=7;n++){const p=document.createElement('i');if(checked.has(n))p.className='on';p.setAttribute('aria-hidden','true');el('track').append(p)}el('track').append(document.createTextNode('已收集 '+checked.size+' / 6'));
