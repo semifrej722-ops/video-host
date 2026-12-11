@@ -1,0 +1,190 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>月亮档案馆 · 水墨寻月</title><meta name="description" content="点亮一轮月，走过六首诗，留下属于自己的档案。"><style>:root{color-scheme:dark;--moon:#f3ecd4;--muted:#c7c7bd;--amber:#f5d79a;--ink:#0b1721}
+*{box-sizing:border-box}body{margin:0;color:var(--moon);background:var(--ink);font:16px system-ui,sans-serif}button,input,textarea{font:inherit}button{color:inherit;cursor:pointer;min-height:44px}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--amber);outline-offset:4px}button:disabled{cursor:default;opacity:.42}[hidden]{display:none!important}
+#stage{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;position:relative;isolation:isolate;background:#101e2d;overflow:hidden}
+#art,#wash,#scene{position:absolute;inset:0}#art{z-index:-3;background-position:center;background-size:cover;filter:saturate(.72);transform:scale(1.015);transition:filter 500ms,transform 500ms}#wash{z-index:-2;background:linear-gradient(180deg,#06121de0 0%,#0b182a26 28%,#06132112 47%,#081420cf 76%,#0a1520 100%)}#wash:after{position:absolute;inset:0;content:"";opacity:.15;mix-blend-mode:screen;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.77' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+header{z-index:2;padding:14px max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:8px}.brand{font-family:serif;font-weight:700;font-size:17px;white-space:nowrap}.stamp{display:inline-grid;place-items:center;width:25px;height:29px;background:#843d36;color:#fff5d8;border:1px solid #d8ae8d;border-radius:3px;margin-right:7px}.util{display:flex;gap:7px}.util button,.quiet{padding:0 10px;background:#0c1c29c4;border:1px solid #e1d7b247;border-radius:6px;font-size:14px}
+#scene{position:relative;min-height:270px;height:42svh;flex:0 0 auto;isolation:isolate}.cover #scene{height:47svh}#panel{position:relative;z-index:1;margin:auto auto 0;width:min(100%,720px);padding:0 20px max(26px,env(safe-area-inset-bottom));}.cover #panel{text-align:center}.eyebrow{letter-spacing:.24em;font-size:13px;color:var(--amber);font-weight:650}.title{font-family:"Songti SC","Noto Serif CJK SC",SimSun,serif;font-weight:650;letter-spacing:.13em;font-size:clamp(33px,8vw,63px);line-height:1.16;margin:9px 0 8px;text-wrap:balance}.sub{font-size:17px;color:var(--muted);margin:0 0 12px}#hint,#feedback{min-height:22px;line-height:1.5;font-size:15px;color:var(--amber);margin:9px 0}#feedback:empty{display:none}.poem{margin:15px 0 8px;border-left:2px solid #efcc8d;padding:8px 0 8px 13px;white-space:pre-line;line-height:1.78;font-family:"Songti SC",SimSun,serif;font-size:19px}.poem small{display:block;margin-top:5px;font:13px system-ui;color:var(--muted)}.story{line-height:1.75;color:var(--muted);margin:10px 0}.intro{max-width:28em;margin:0 auto 10px}.actions{display:flex;flex-wrap:wrap;gap:8px}.cover .actions{justify-content:center}.primary{background:#eed7a7;color:#16202a;border:1px solid #ffeac2;border-radius:5px;padding:10px 18px;font-weight:680}.quiet{min-width:92px}.track{display:flex;align-items:center;gap:7px;margin:13px 0;color:var(--muted);font-size:13px}.cover .track{justify-content:center}.track i{width:7px;height:7px;border-radius:50%;border:1px solid #e4d0a3aa}.track i.on{background:#f4db9e;box-shadow:0 0 12px #f5d997b0}
+.point{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);border:0;background:none;padding:6px;display:grid;place-items:center;gap:5px;min-width:68px;color:var(--moon);z-index:3}.point i{width:47px;height:47px;border:1px solid #f4deaf9e;border-radius:50%;display:grid;place-items:center;background:#192b35ba;color:#ffe6a8;font-style:normal;font-size:24px;box-shadow:0 0 25px #ffdb9380}.point span{background:#091521de;padding:3px 9px;border-radius:12px;white-space:nowrap;font-size:14px}.point[aria-pressed=true] i{background:#ffe2a4;color:#433527;box-shadow:0 0 48px 9px #ffcf7580}.point[aria-pressed=true] span{border:1px solid #e1ba71}.cover .point i{width:68px;height:68px;font-family:serif;font-size:33px;box-shadow:0 0 38px 7px #f5e4b57d}
+#beams{position:absolute;width:100%;height:100%;inset:0;pointer-events:none;overflow:visible}#beams path{fill:none;stroke:#f5d99f;stroke-width:.75;vector-effect:non-scaling-stroke;stroke-dasharray:150;stroke-dashoffset:150;opacity:0;transition:stroke-dashoffset .78s ease,opacity .52s;filter:drop-shadow(0 0 4px #ffdc93)}#beams .lit{stroke-dashoffset:0;opacity:1;stroke-width:2.5}#beams circle{fill:#fff1bb;opacity:0;transition:opacity .65s;filter:drop-shadow(0 0 9px #fbdc9e)}#beams .meet{opacity:1}.bloom{position:absolute;inset:5% 9%;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,#ffe2a367,transparent 65%);opacity:0;transition:opacity .7s}.bloom.on{opacity:1}
+#river{position:absolute;inset:30% 0 0;touch-action:pan-y;cursor:ew-resize;overflow:hidden;--flow:0;z-index:2}#river .wake{position:absolute;inset:8% -22% -18%;background:repeating-radial-gradient(ellipse at 50% -42%,transparent 0 27px,#c7e4e73a 31px,#f6eedc81 32px,transparent 35px 51px);transform:perspective(480px) rotateX(27deg) translateX(calc(var(--flow)*.27% - 13%));opacity:calc(.26 + var(--flow)*.007);pointer-events:none}#river .crest{position:absolute;top:56%;left:calc(5% + var(--flow)*.9%);width:85px;height:65px;transform:translate(-50%,-50%);background:radial-gradient(ellipse,#fff0b9cc 0,transparent 70%);pointer-events:none}.river-label{position:absolute;bottom:10%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#091623e7;border-radius:16px;padding:5px 12px;font-size:14px;pointer-events:none}
+#phase{position:absolute;width:76px;aspect-ratio:1;left:50%;top:30%;transform:translate(-50%,-50%);border-radius:50%;background:#f5e7be;box-shadow:0 0 40px #e3d6a5a0;overflow:hidden;pointer-events:none}#phase:after{content:"";position:absolute;inset:-1px;border-radius:50%;background:#142633;transform:translateX(calc(var(--phase,55)*1%));transition:transform .1s}
+.range{width:100%;accent-color:#eed5a2;margin:8px 0;min-height:32px}.ends{display:flex;justify-content:space-between;color:var(--muted);font-size:14px}.archive-card,textarea{width:100%;background:#111f2eee;border:1px solid #eed1a26b;border-radius:7px;color:var(--moon);padding:12px;margin:8px 0 12px}.archive-card p{overflow-wrap:anywhere}textarea{resize:vertical;font-size:16px;min-height:80px}
+dialog{width:min(92vw,460px);max-height:85svh;overflow:auto;border:1px solid #bfa16d80;border-radius:12px;background:#102130;color:var(--moon);padding:18px}dialog::backdrop{background:#050d17c9}.archive-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}dialog h2{font-family:serif;margin-top:0}dialog p{color:var(--muted)}.visually-hidden{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+@media(min-width:760px){#stage #art{background-position:center 42%}header{padding:18px 6vw}#scene{height:51svh} .cover #scene{height:52svh}#panel{padding-bottom:28px}}@media(max-height:690px){#scene,.cover #scene{height:40svh;min-height:225px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+</style></head><body><main id="stage"><div id="art" aria-hidden="true"></div><div id="wash" aria-hidden="true"></div><header><div class="brand"><span class="stamp">月</span>月亮档案馆</div><div class="util"><button type="button" id="sound" aria-pressed="false">声音关</button><button type="button" id="catalog">馆藏</button></div></header><div id="scene"></div><section id="panel" aria-labelledby="heading"><div id="eyebrow" class="eyebrow"></div><h1 id="heading" class="title"></h1><p id="sub" class="sub"></p><p id="intro" class="story intro"></p><p id="hint"></p><div id="move"></div><div id="actions" class="actions"></div><p id="feedback" role="status"></p><blockquote id="poem" class="poem" hidden></blockquote><p id="chapterStory" class="story" hidden></p><div id="personal"></div><div class="actions"><button class="primary" id="next" hidden></button><button class="primary" id="return" hidden>回到原进度</button></div><div id="track" class="track"></div></section></main><dialog id="catalogue" aria-labelledby="catalogTitle"><h2 id="catalogTitle">月光馆藏</h2><p>已收集的档案可回看，不影响你当前的阅读进度。</p><div id="archiveGrid" class="archive-grid"></div><button type="button" class="primary" id="close">关闭馆藏</button></dialog><script>const ASSETS=["./art/0.webp", "./art/1.webp", "./art/2.webp", "./art/3.webp", "./art/4.webp", "./art/5.webp", "./art/6.webp", "./art/7.svg", "./art/8.webp"];
+const chapters=[
+{title:'月亮档案馆',eyebrow:'序 · THE MOON ARCHIVE',sub:'一场穿越千年的寻月之旅',story:'那天夜里，一位离家求学的青年看着手机里母亲发来的消息，却迟迟没有回复。我是月亮。我照见了他的沉默，也为他打开了一扇门。',hint:'戴上耳机，或静静阅读。六份档案等待开启。',caption:'00 / 梦的入口'},
+{title:'请交出你的思念',eyebrow:'入馆 · 01',sub:'馆藏规则：每份月光，都藏着一段未说完的话。',story:'青年推开门，走进一条由月光铺成的长廊。我告诉他：这里收藏的不是诗人的物件，而是他们留下的心事。想离开这里，需要找齐六份月光。第一扇门后，是一个他似曾相识的房间。',hint:'轻触画面中的光点，开启第一扇门。',caption:'01 / 跨入档案馆'},
+{title:'床前明月',eyebrow:'档案 01 / 思乡',sub:'原来，想家不是软弱。',poem:'床前明月光，疑是地上霜。\n举头望明月，低头思故乡。',source:'唐 · 李白《静夜思》',story:'他看见一个古代旅人低头独坐，恍惚间又看见自己的宿舍。隔着千年，两个人都在离家很远的地方，望着同一轮月。我将第一份月光落在他们之间。',hint:'点亮月光，把两间房连接起来。',result:'第一份档案：思乡。他终于承认，自己想家了。但另一扇门里，有人想回家，却不能回去。',caption:'02 / 两间房，同一束光',label:'点亮月光'},
+{title:'今夜鄜州月',eyebrow:'档案 02 / 牵挂',sub:'有些距离，不只是路途。',poem:'今夜鄜州月，闺中只独看。\n遥怜小儿女，未解忆长安。\n何时倚虚幌，双照泪痕干。',source:'唐 · 杜甫《月夜》（节选）',story:'长安与鄜州，相隔山河。杜甫身陷战乱，却先想到妻子独自望月。他并没有只写自己的孤独，而是从远方家人的眼中看见自己。青年第一次想到，母亲也许正在等他的消息。',hint:'分别点亮两边的光点，让相隔两地的心事相遇。',result:'第二份档案：牵挂。他开始懂得思念是双向的。月光沿着长河流去，带他走向更辽阔的天地。',caption:'03 / 长安 · 鄜州'},
+{title:'江月照人',eyebrow:'档案 03 / 时间',sub:'一轮月亮，见过无数个此刻。',poem:'江畔何人初见月？江月何年初照人？\n人生代代无穷已，江月年年望相似。',source:'唐 · 张若虚《春江花月夜》（节选）',story:'两地的光汇成春江。青年站在岸边，望着潮水从千年前流到今天。曾经困住他的那一点烦恼，在江天之间慢慢有了另一种尺度。',hint:'拖动下方滑杆，让潮水从古代流向今天。',result:'第三份档案：时间。个人的一夜如此短暂，情感的回声却如此绵长。远处传来举杯问月的声音。',caption:'04 / 春江与时间'},
+{title:'明月几时有',eyebrow:'档案 04 / 圆缺',sub:'月有圆缺，人生亦然。',poem:'人有悲欢离合，月有阴晴圆缺，\n此事古难全。\n但愿人长久，千里共婵娟。',source:'宋 · 苏轼《水调歌头·明月几时有》（节选）',story:'青年循声来到一处高楼。苏轼举杯问天。眼前的月轮从圆到缺，又渐渐圆满。我请青年选一轮月收藏，并告诉他：不完美的月光，也有照亮人间的力量。',hint:'改变月相，选择你此刻愿意接受的一种圆缺。',result:'第四份档案：旷达。并不是只有圆满才值得珍惜。青年继续走向月宫，那里有人拥有月亮，却未必拥有团圆。',caption:'05 / 月相与人生'},
+{title:'碧海青天',eyebrow:'档案 05 / 孤独',sub:'高处的光，也可能是冷的。',poem:'嫦娥应悔偷灵药，碧海青天夜夜心。',source:'唐 · 李商隐《嫦娥》（节选）',story:'月宫没有人间的喧闹。嫦娥遥望远处的灯火，四周只剩下清冷的月色。青年想起那些把所有心事藏起来的夜晚。也许独处并不可怕，拒绝所有联系才会让心越来越远。',hint:'轻触远处的人间灯火，把一束温暖送回月宫。',result:'第五份档案：自省。走过清冷之后，他不再追逐更亮的光，而是想寻找安静的所在。前方传来泉水声。',caption:'06 / 碧海青天',label:'点亮人间'},
+{title:'松间明月',eyebrow:'档案 06 / 安宁',sub:'不必回答所有问题，也可以继续生活。',poem:'空山新雨后，天气晚来秋。\n明月松间照，清泉石上流。\n竹喧归浣女，莲动下渔舟。',source:'唐 · 王维《山居秋暝》（节选）',story:'松影摇曳，清泉流过石头。远处有人归家，山间并不空无一人。青年停下脚步。原来安宁不是逃离世界，而是在平常的生活里重新找到自己的位置。',hint:'依次触碰松影、清泉与归人，感受山间的三重意象。',result:'第六份档案：安宁。六份月光已经聚齐。我终于打开最后一扇门——不是通往更远的地方，而是通往他自己的生活。',caption:'07 / 山居秋暝 · 数字意象'},
+{title:'第七份档案',eyebrow:'归来 · 08',sub:'经典没有结束，它在今夜继续。',story:'青年睁开眼，仍坐在宿舍的窗边。窗外的月亮并不巨大，只是一轮寻常的明月。他拿起手机，拨通家里的电话。那一刻，我没有再替他保管思念。因为他已经学会把思念说出口。',hint:'为你的今夜留下一句话。它不会上传；支持本地存储的浏览器可保留留言。',caption:'08 / 回到人间'}];
+
+const flow={
+ enter:n=>n===0?2:n+1,
+ tide:(start,current,width,initial)=>Math.max(0,Math.min(100,initial+(current-start)/Math.max(1,width)*100)),
+ paired:h=>h.includes(0)&&h.includes(1),
+ snapshot:(state,message,scroll)=>({state:{...state,hits:[...state.hits]},message,scroll})
+};
+if(typeof module!=='undefined')module.exports=flow;
+
+const el=id=>document.getElementById(id);
+const names=['思乡','牵挂','时间','圆缺','孤独','安宁'];
+const story=el('stage'),scene=el('scene'),actions=el('actions'),move=el('move');
+const checked=new Set();
+let state={step:0,hits:[],done:false,range:0,phase:55},replay=null;
+let audio=null,sound=false,archiveSaved=false;
+const note=()=>el('feedback'), noMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function ping(hz=440){
+ if(!sound || !audio)return;
+ const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;
+ o.frequency.value=hz;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.07,t+.04);g.gain.exponentialRampToValueAtTime(.001,t+.7);
+ o.connect(g).connect(audio.destination);o.start();o.stop(t+.74);
+}
+el('sound').onclick=async()=>{try{if(!sound){audio??=new(window.AudioContext||window.webkitAudioContext)();await audio.resume()}sound=!sound;el('sound').textContent=sound?'声音开':'声音关';el('sound').setAttribute('aria-pressed',String(sound));if(sound)ping()}catch{el('sound').textContent='声音不可用'}};
+function button(parent,txt,fn,kind='quiet'){
+ const b=document.createElement('button');b.type='button';b.textContent=txt;b.className=kind;b.onclick=fn;parent.append(b);return b;
+}
+function point(x,y,label,icon,fn){
+ const b=button(scene,'',fn,'point');b.setAttribute('aria-label',label);
+ b.style.setProperty('--x',x+'%');b.style.setProperty('--y',y+'%');
+ const i=document.createElement('i'),s=document.createElement('span');i.textContent=icon;s.textContent=label;b.append(i,s);return b;
+}
+function go(step){
+ archiveSaved=false;state={step,hits:[],done:false,range:0,phase:55};render();
+ window.scrollTo(0,0);
+}
+function bloom(){
+ const b=document.createElement('div');b.className='bloom';scene.prepend(b);requestAnimationFrame(()=>b.classList.add('on'));
+}
+function meter(){
+ el('track').replaceChildren();for(let n=2;n<=7;n++){const p=document.createElement('i');if(checked.has(n))p.className='on';p.setAttribute('aria-hidden','true');el('track').append(p)}el('track').append(document.createTextNode('已收集 '+checked.size+' / 6'));
+}
+function reveal({quiet=false}={}){
+ if(state.done)return;state.done=true;if(!replay)checked.add(state.step);meter();
+ el('poem').hidden=false;el('chapterStory').hidden=false;note().textContent=chapters[state.step].result||'';
+ el('next').hidden=Boolean(replay);if(!quiet)ping(659);
+}
+function slider(txt,l,r,v,fn){
+ const s=document.createElement('input');s.type='range';s.min=0;s.max=100;s.value=v;s.className='range';s.setAttribute('aria-label',txt);
+ const lab=document.createElement('div');lab.className='ends';for(const x of [l,r]){const span=document.createElement('span');span.textContent=x;lab.append(span)}
+ move.append(s,lab);s.oninput=()=>fn(+s.value);return s;
+}
+function select(i){
+ if(state.done||state.hits.includes(i))return false;
+ state.hits.push(i);return true;
+}
+function pair(){
+ scene.insertAdjacentHTML('beforeend','<svg id="beams" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path id="beam0" d="M24 65 Q38 60 50 31"/><path id="beam1" d="M76 65 Q62 60 50 31"/><circle id="meet" cx="50" cy="31" r="2.3"/></svg>');
+ const labels=['长安','鄜州'];
+ const lamps=labels.map((name,i)=>point(i===0?24:76,65,name,'✦',()=>activate(i)));
+ const keys=labels.map((name,i)=>button(actions,'点亮'+name,()=>activate(i)));
+ function light(i){
+   lamps[i].setAttribute('aria-pressed','true');keys[i].setAttribute('aria-pressed','true');el('beam'+i).classList.add('lit');
+ }
+ function activate(i){
+   if(!select(i))return;
+   light(i);ping(i?523:392);
+   if(flow.paired(state.hits)){el('meet').classList.add('meet');bloom();reveal()}else note().textContent='一端已亮，再点亮另一端。';
+ }
+ state.hits.forEach(light);
+ if(flow.paired(state.hits)){el('meet').classList.add('meet');bloom()}
+ else if(state.hits.length)note().textContent='一端已亮，再点亮另一端。';
+}
+function river(){
+ scene.insertAdjacentHTML('beforeend','<div id="river" aria-hidden="true"><div class="wake"></div><div class="crest"></div><div class="river-label">沿江向右拖</div></div>');
+ const r=el('river');
+ const s=slider('潮水流过的时间','千年前','此刻',state.range,change);
+ function paint(){r.style.setProperty('--flow',state.range);s.value=Math.round(state.range);r.querySelector('.river-label').textContent=state.done?'潮水已抵达今夜':'沿江向右拖 · '+Math.round(state.range)+'%'}
+ function change(v){
+   if(state.done){paint();return}
+   state.range=v;paint();
+   if(v>=100){reveal();paint()}else note().textContent=v>65?'倒影渐近，今夜就在前方。':v>25?'江水正流过千年。':'';
+ }
+ let drag=null;
+ r.addEventListener('pointerdown',e=>{if(state.done||e.button!==0||drag)return;drag={id:e.pointerId,x:e.clientX,v:state.range};r.setPointerCapture(e.pointerId)});
+ r.addEventListener('pointermove',e=>{if(drag?.id===e.pointerId)change(flow.tide(drag.x,e.clientX,r.clientWidth*.64,drag.v))});
+ for(const k of ['pointerup','pointercancel','lostpointercapture'])r.addEventListener(k,e=>{if(drag?.id===e.pointerId)drag=null});
+ button(actions,'让潮水抵达今夜',()=>change(100));paint();
+}
+function phases(){
+ scene.insertAdjacentHTML('beforeend','<div id="phase" aria-hidden="true"></div>');
+ const p=el('phase');p.style.setProperty('--phase',state.phase);
+ slider('月相','新月','满月',state.phase,v=>{state.phase=v;p.style.setProperty('--phase',v);if(!state.done)note().textContent=v<30?'新月：开始也值得珍惜。':v<76?'半月：留白也是一种完整。':'满月：珍惜眼前的团圆。'});
+ button(actions,'收藏这轮月',()=>reveal());
+}
+function lights(targets){
+ const nodes=targets.map(([x,y,name,icon],i)=>point(x,y,name,icon,()=>activate(i)));
+ targets.forEach((t,i)=>button(actions,t[2],()=>activate(i)));
+ state.hits.forEach(i=>nodes[i]?.setAttribute('aria-pressed','true'));
+ function activate(i){
+   if(!select(i))return;
+   nodes[i].setAttribute('aria-pressed','true');ping(392+i*72);
+   if(state.hits.length===targets.length){bloom();reveal()}
+   else note().textContent='已找到 '+state.hits.length+' / '+targets.length+' 处，再向画中看看。';
+ }
+}
+function saveCard(m){
+ const c=document.createElement('canvas');c.width=1200;c.height=750;const g=c.getContext('2d');
+ g.fillStyle='#102130';g.fillRect(0,0,1200,750);g.strokeStyle='#e4c793';g.strokeRect(38,38,1124,674);
+ g.fillStyle='#f1e2b6';g.beginPath();g.arc(990,172,72,0,Math.PI*2);g.fill();
+ g.font='34px serif';g.fillText('月亮档案馆 · 第七份档案',83,115);g.font='46px serif';
+ let line='',y=310;for(const ch of m){if(g.measureText(line+ch).width>1000){g.fillText(line,82,y);y+=68;line=''}line+=ch}g.fillText(line,82,y);g.font='28px serif';g.fillText('今夜 · 一位寻月者',82,635);
+ const a=document.createElement('a');a.download='我的月光档案.png';a.href=c.toDataURL('image/png');document.body.append(a);a.click();a.remove();
+}
+function epilogue(){
+ const t=document.createElement('textarea');t.id='message';t.maxLength=60;t.placeholder='为今晚留一句话';t.setAttribute('aria-label','我的月光档案');move.append(t);
+ try{t.value=localStorage.getItem('ink-moon-note')||''}catch{}
+ function archive(persist){
+   const m=t.value.trim()||'今晚的月光，也照着远方的家。';archiveSaved=true;
+   if(persist)try{localStorage.setItem('ink-moon-note',m)}catch{}
+   const c=document.createElement('div');c.className='archive-card';
+   const k=document.createElement('small'),p=document.createElement('p');k.textContent='今夜 · 一位寻月者';p.textContent=m;c.append(k,p);el('personal').replaceChildren(c);
+   button(el('personal'),'保存纪念卡 PNG',()=>saveCard(m));if(persist)ping(523);
+ }
+ button(actions,'封存我的档案',()=>archive(true),'primary');el('message').restoreCard=()=>archive(false);
+}
+function render(){
+ const n=state.step,c=chapters[n];
+ story.className=n===0?'cover':'chapter';
+ el('art').style.backgroundImage='url("'+ASSETS[n]+'")';el('art').style.filter=n===0?'saturate(.68)':'saturate(.75)';
+ scene.replaceChildren();actions.replaceChildren();move.replaceChildren();el('personal').replaceChildren();note().textContent='';
+ el('eyebrow').textContent=n===0?'序  /  离家的一夜':c.eyebrow;
+ el('heading').textContent=c.title;el('sub').textContent=c.sub;
+ el('hint').textContent=n===0?'月亮知道你没说出口的话。':n===4?'沿着江面向右拖，让潮水抵达今夜。':c.hint;
+ el('intro').textContent=n===0?'离家求学的青年看见母亲发来的消息，却迟迟没有回复。直到月光推开一扇门。':'';
+ el('poem').replaceChildren();if(c.poem){el('poem').append(document.createTextNode(c.poem));const source=document.createElement('small');source.textContent=c.source;el('poem').append(source)}
+ el('poem').hidden=true;el('chapterStory').textContent=c.story;el('chapterStory').hidden=n!==8;
+ el('next').hidden=true;el('return').hidden=!replay;meter();
+ if(n===0){const enter=()=>{ping();go(flow.enter(n))};point(50,40,'点月入馆','月',enter);button(actions,'点月入馆',enter,'primary')}
+ if(n===2)lights([[51,32,'点亮月光','☾']]);
+ if(n===3)pair();
+ if(n===4)river();
+ if(n===5)phases();
+ if(n===6)lights([[74,56,'点亮人间','✦']]);
+ if(n===7)lights([[25,34,'松影','松'],[47,68,'清泉','泉'],[73,52,'归人','归']]);
+ if(n===8)epilogue();
+ if(state.done){state.done=false;reveal({quiet:true});if(n===2||n===6||n===7)bloom();}
+ el('next').textContent=n===7?'带着月光回家':'下一份档案';
+}
+el('next').onclick=()=>go(state.step+1);
+el('return').onclick=()=>{
+ if(!replay)return;
+ const saved=replay;replay=null;state=saved.state;render();
+ const t=el('message');if(t){t.value=saved.message;if(saved.card)t.restoreCard()}
+ requestAnimationFrame(()=>window.scrollTo(0,saved.scroll));
+};
+el('catalog').onclick=()=>{
+ const d=el('catalogue'),list=el('archiveGrid');list.replaceChildren();
+ names.forEach((name,i)=>{const n=i+2,b=button(list,(checked.has(n)?'回看 · ':'未解锁 · ')+name,()=>{
+   if(!replay){replay=flow.snapshot(state,el('message')?.value??'',window.scrollY);replay.card=archiveSaved}
+   d.close();go(n);
+ });b.disabled=!checked.has(n)});
+ d.showModal();
+};
+el('close').onclick=()=>el('catalogue').close();
+render();
+</script></body></html>
